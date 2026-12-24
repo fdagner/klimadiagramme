@@ -5,122 +5,138 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Klimadiagramme</title>
         <link rel="stylesheet" href="css/leaflet.css">
-        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/style.css?v=7">
         <script src="js/leaflet.js"></script>
-        <script src="js/chart.umd.min.js"></script>
-        <script src="js/climatedata.js"></script>
-        <script src="js/filter.js"></script>
-        <script src="js/manualdata.js"></script>
+        <script src="js/apexcharts.js"></script>
+        <script src="js/climatedata.js?v=5"></script>
+        <script src="js/filter.js?v=5"></script>
+        <script src="js/manualdata.js?v=5"></script>
     </head>
     <body>
-        <div style="background-color: #fff; display: flex; flex-direction:column;  gap: 15px; position: relative; max-width: 800px; margin: 0 auto; padding:30px">
-            <h1>Klimadiagramme für Schule und Unterricht</h1>
-            <p style="text-align: justify;">
-                <b>
-                Sie können Klimadiagramme nach Walter/Lieth herunterladen und uneingeschränkt weiterverwenden. Die Diagramme im Downloadformat PNG sind unter der Creative-Commons-Lizenz
-                <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de">CC0 1.0</a> lizenziert. Die Intention dieses Projekts ist es, freie Klimadiagramme für den Unterricht zur Verfügung zu stellen, die vor allem ab
-                Sekundarstufe I geeignet sind. Die Diagramme sind auf das Wesentliche reduziert, editierbar, schülerfreundlich und in deutscher Sprache.
-                </b>
-            </p>
-            <p>Es gibt zwei Referenzzeiträume (gemäß Weltorganisation für Meteorologie):</p>
-            <ul>
-                <li><b>R1: </b>1961 bis 1990 (2 306 Datensätze, Datenbasis: <i>Deutscher Wetterdienst</i>)</li>
-                <li><b>R2: </b>1991 bis 2020 (1 055 Datensätze, Datenbasis: <i>Deutscher Wetterdienst</i>, eigene Berechnung)</li>
-            </ul>
-            </div>
-            <div style="background-color: #fff; display: flex; flex-direction:column;  gap: 15px; position: relative; max-width: 800px; margin: 0 auto; padding:30px; margin-top: 5px">
-         
+        <div class="page-shell">
+            <header class="card hero">
+                <h1>Klimadiagramme für Schule und Unterricht</h1>
+                <p class="lead">
+                    <b>
+                        Sie können Klimadiagramme nach Walter/Lieth herunterladen und uneingeschränkt weiterverwenden. Die Diagramme im Downloadformat SVG und PNG sind unter der Creative-Commons-Lizenz
+                        <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de">CC0 1.0</a> lizenziert. Die Intention dieses Projekts ist es, freie Klimadiagramme für den Unterricht zur Verfügung zu stellen, die vor allem ab
+                        Sekundarstufe I geeignet sind. Die Diagramme sind auf das Wesentliche reduziert, editierbar, schülerfreundlich und in deutscher Sprache.
+                    </b>
+                </p>
+                <p class="period-intro">Es gibt zwei Referenzzeiträume (gemäß Weltorganisation für Meteorologie):</p>
+                <ul class="period-list">
+                    <li><b>R1: </b>1961 bis 1990 (2 306 Datensätze, Datenbasis: <i>Deutscher Wetterdienst</i>)</li>
+                    <li><b>R2: </b>1991 bis 2020 (1 055 Datensätze, Datenbasis: <i>Deutscher Wetterdienst</i>, eigene Berechnung)</li>
+                </ul>
+            </header>
+
+            <main class="card builder">
                 <h2>Klimadiagramm erstellen</h2>
-                <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-bottom: 10px;">
-                    <input type="text" placeholder="Suche.." id="searchInput" onkeyup="filterFunction()">
+
+                <div class="search-area">
+                    <input type="text" placeholder="Suche.." id="searchInput" onkeyup="filterFunction()" autocomplete="off">
                     <div id="ortAuswahl" class="dropdown-content">
                         <!-- Options will be dynamically added here using JavaScript -->
                     </div>
-                   <div style="border: 1px solid #ddd; background-color: #f5f5f5; width: 100%;max-width: 715px; padding: 8px; display: grid;gap: 12px; grid-template-columns: 1fr 2fr;">
-                            Titel<label class="switch">
+                </div>
+
+                <div class="controls-grid">
+                    <div class="control-item">
+                        <span class="control-label">Titel</span>
+                        <label class="switch">
                             <input type="checkbox" id="showOrtCheckbox" onclick="toggleOrtVisibility()" checked>
                             <span class="slider round"></span>
-                            </label>
-                            Untertitel<label class="switch">
-                            <input type="checkbox" id="showSubtitleCheckbox" onclick="toggleSubtitleVisibility()"  checked>
+                        </label>
+                    </div>
+                    <div class="control-item">
+                        <span class="control-label">Untertitel</span>
+                        <label class="switch">
+                            <input type="checkbox" id="showSubtitleCheckbox" onclick="toggleSubtitleVisibility()" checked>
                             <span class="slider round"></span>
-                            </label>
-                            Niederschläge<label class="switch">
+                        </label>
+                    </div>
+                    <div class="control-item">
+                        <span class="control-label">Niederschläge</span>
+                        <label class="switch">
                             <input type="checkbox" id="showPrecipitationCheckbox" onclick="togglePrecipitationVisibility()" checked>
                             <span class="slider round"></span>
-                            </label>
-                            Temperatur<label class="switch">
+                        </label>
+                    </div>
+                    <div class="control-item">
+                        <span class="control-label">Temperatur</span>
+                        <label class="switch">
                             <input type="checkbox" id="showTemperatureCheckbox" onclick="toggleTemperatureVisibility()" checked>
                             <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <div class="control-item">
+                        <span class="control-label">Hintergrund</span>
+                        <input type="color" id="colorPicker" value="#ffffff" aria-label="Hintergrundfarbe">
+                    </div>
+                    <div class="control-item control-item-action">
+                        <button type="button" id="toggleCheckbox" class="btn btn-secondary" onclick="toggleData()">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="14" width="12" fill="white" viewBox="0 0 448 512"><!--!Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M438.6 150.6c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.7 96 32 96C14.3 96 0 110.3 0 128s14.3 32 32 32l306.7 0-41.4 41.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96zm-333.3 352c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 416 416 416c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0 41.4-41.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96z"/></svg>
+                            <span>Diagrammart</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="visualization">
+                    <div class="chart-container">
+                        <div id="precipitationAndTemperatureChart"></div>
+                    </div>
+                    <div id="map"></div>
+                </div>
+
+                <details class="editor-panel">
+                    <summary>Klimadiagramm editieren</summary>
+                    <div class="editor-body">
+                        <p>
+                            Sie können Daten im Diagramm manuell überschreiben. Titel und Höhe dürfen auch leer sein. Bearbeiten Sie monatsweise die mit einem Strichpunkt getrennten Niederschlags- und Temperaturdaten. Klicken Sie dann auf "Daten
+                            übernehmen".
+                        </p>
+                        <p class="example">
+                            <i>
+                                Beispiel:<br>
+                                "0;3;5;7;8;9;11;14;13;12;8;5" (Für Jan=0, Feb=3, ..., Dez=5.)
+                            </i>
+                        </p>
+                        <div class="editor-form">
+                            <label class="field">
+                                <span>Titel:</span>
+                                <input type="text" id="ortInput" class="input-field">
                             </label>
-                            Hintergrund <input type="color" id="colorPicker" value="#ffffff">
-                            <div style="grid-column: span 2;">
-                            <button type="button" id="toggleCheckbox" onclick="toggleData()" style="text-align: left;"><svg xmlns="http://www.w3.org/2000/svg" height="14" width="12" fill="white" viewBox="0 0 448 512"><!--!Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M438.6 150.6c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.7 96 32 96C14.3 96 0 110.3 0 128s14.3 32 32 32l306.7 0-41.4 41.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96zm-333.3 352c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 416 416 416c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0 41.4-41.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96z"/></svg> 
-                                Diagrammart</button>
-                            </div>
-                    </div>
-                    <div class="chart-container" style="position: relative; height: 500px; width: 350px;">
-                        <canvas id="precipitationAndTemperatureChart" style="position: relative; width: 350px; height: 500px; border: 1px solid silver;"></canvas>
-                    </div>
-                    <div id="map" style="position: relative; width: 360px; height: 280px;"></div>
-                    <div style="display: flex; flex-wrap: wrap; width: 800px; justify-content: space-between;">
-                        <div></div>
-                        <div style="width: 375px; text-align: right;">
-                            <button id="downloadButton" onclick="downloadChart()">
-                                <svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 512 512">
-                                    <!--!Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
-                                    <path
-                                        fill="white"
-                                        d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z" />
-                                </svg>
-                                PNG herunterladen
-                            </button>
-                            <br>
+                            <label class="field">
+                                <span>Höhe in m. ü. NN:</span>
+                                <input type="text" id="hoeheInput" class="input-field">
+                            </label>
+                            <label class="field field-wide">
+                                <span>Temperatur:</span>
+                                <input type="text" id="temperatureInput" class="input-field">
+                            </label>
+                            <label class="field field-wide">
+                                <span>Niederschlag:</span>
+                                <input type="text" id="precipitationInput" class="input-field">
+                            </label>
+                            <button type="button" class="btn btn-primary editor-submit" onclick="updateChartData()">Daten übernehmen</button>
                         </div>
                     </div>
-                </div><br><br>
-                <details><summary>Klimadiagramm editieren</summary>
+                </details>
+            </main>
+
+            <footer class="card site-footer">
                 <p>
-                    Sie können Daten im Diagramm manuell überschreiben. Titel und Höhe dürfen auch leer sein. Bearbeiten Sie monatsweise die mit einem Strichpunkt getrennten Niederschlags- und Temperaturdaten. Klicken Sie dann auf "Daten
-                    übernehmen".
+                    <small>
+                        Beachten Sie die <a href="https://opendata.dwd.de/climate_environment/CDC/Nutzungsbedingungen_German.pdf">Nutzungsbedingungen</a> für die Daten im CDC-OpenData-Bereich des deutschen Wetterdienstes.<br>
+                        <br>
+                        Der Quellcode sowie Möglichkeiten zur Mitwirkung sind über das <a href="https://github.com/fdagner/klimadiagramme">Repository auf Github</a> zu erreichen.<br>
+                        <a href="https://github.com/fdagner">fdagner</a> · Klimadiagramme für Schule und Unterricht · <a href="https://oer.fdagner.de/impressum.html">Impressum</a> · <a href="https://oer.fdagner.de/datenschutz.html">Datenschutz</a>
+                    </small>
                 </p>
-                <p>
-                    <i>
-                    Beispiel:<br>
-                    "0;3;5;7;8;9;11;14;13;12;8;5" (Für Jan=0, Feb=3, ..., Dez=5.)
-                    </i>
-                </p>
-                <div style="display: flex; flex-direction: column; flex-wrap: wrap; gap: 5px;">
-                    <label>
-                    Titel:
-                    <input type="text" id="ortInput" class="input-field" style="width: 100%;">
-                    </label>
-                    <label>
-                    Höhe in m. ü. NN:
-                    <input type="text" id="hoeheInput" class="input-field" style="width: 100%;">
-                    </label>
-                    <label>
-                    Temperatur:
-                    <input type="text" id="temperatureInput" class="input-field" style="width: 100%;">
-                    </label>
-                    <label>
-                    Niederschlag:
-                    <input type="text" id="precipitationInput" class="input-field" style="width: 100%;">
-                    </label>
-                    <button onclick="updateChartData()" style="width: 200px;">Daten übernehmen</button>
-                </div></details>
-            </div></div>
-            <div style="background-color: #fff; display: flex; flex-direction:column;  gap: 15px; position: relative; max-width: 800px; margin: 0 auto; margin-top: 5px; padding: 0px 30px 0px 30px">        
-            <p>
-                <small>
-                Beachten Sie die <a href="https://opendata.dwd.de/climate_environment/CDC/Nutzungsbedingungen_German.pdf">Nutzungsbedingungen</a> für die Daten im CDC-OpenData-Bereich des deutschen Wetterdienstes.<br>
-               <br>
-                Der Quellcode sowie Möglichkeiten zur Mitwirkung sind über das <a href="https://github.com/fdagner/klimadiagramme">Repository auf Github</a> zu erreichen.<br>
-                <a href="https://github.com/fdagner">fdagner</a> · Klimadiagramme für Schule und Unterricht · <a href="https://oer.fdagner.de/impressum.html">Impressum</a> · <a href="https://oer.fdagner.de/datenschutz.html">Datenschutz</a>
-                </small>
-            </p>
+            </footer>
         </div>
-        <script src="js/chart.js"></script>
+
+        <script src="js/chart.js?v=6"></script>
         <script src="js/map.js"></script>
     </body>
 </html>
