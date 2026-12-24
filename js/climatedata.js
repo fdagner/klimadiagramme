@@ -25,9 +25,12 @@ function mapPrecipitationDataMax(data) {
 }
 
 function updateFileName() {
-    let cleanOrt = ortData.toLowerCase().replace(/[^\w\s]/g, "").replace(/\s/g, "_");
-    let fileName = cleanOrt + ".png";
-    document.getElementById("downloadButton").download = fileName;
+    const baseName = typeof getExportBaseName === "function" ? getExportBaseName() : ortData.toLowerCase().replace(/[^\w\s]/g, "").replace(/\s/g, "_");
+
+    if (myChart && myChart.w && myChart.w.config && myChart.w.config.chart) {
+        myChart.w.config.chart.toolbar.export.svg.filename = baseName;
+        myChart.w.config.chart.toolbar.export.png.filename = baseName;
+    }
 }
 
 function anzeigenNachOrt() {
@@ -55,21 +58,6 @@ function anzeigenNachOrt() {
         console.log("Niederschlagsdaten Array: ", precipitationData);
         console.log("Temperaturdaten Array: ", temperatureData);
 
-        const temperatureAverage = calculateAverage(temperatureData);
-        const roundedAverage = parseFloat(temperatureAverage.toFixed(1));
-        const precipitationSum = calculateSum(precipitationData);
-        const roundedPrecipitation = precipitationSum.toFixed(0);
-
-        myChart.options.plugins.subtitle.text =
-            `T: ${roundedAverage}° C    N: ${roundedPrecipitation} mm    ${hoeheData} m. ü. NN`;
-        myChart.options.plugins.title.text = ortData;
-
-        myChart.options.scales.y1.max = 100 + Math.ceil(Math.max(600, ...precipitationData) / 100) * 10;
-        myChart.options.scales.y1.min = -20 + Math.ceil(Math.min(-10, ...temperatureData) / 10) * 2 * 10;
-        myChart.options.scales.y2.max = myChart.options.scales.y1.max;
-        myChart.options.scales.y2.min = myChart.options.scales.y1.min;
-
-        myChart.options.scales.x.title.display = true;
         updateChart();
         updateFileName();
         updateLeafletMap();
@@ -81,14 +69,7 @@ function anzeigenNachOrt() {
 }
 
 function updateChart() {
-    config.data.datasets[1].data = mapPrecipitationDataMin(precipitationData);
-    config.data.datasets[2].data = mapPrecipitationDataMax(precipitationData);
-    config.data.datasets[0].data = temperatureData.map((value) => value * 2);
-    config.data.datasets[3].data = config.data.datasets[0].data;
-    config.data.datasets[4].data = config.data.datasets[1].data;
-    config.data.datasets[5].data = config.data.datasets[2].data;
-
-    myChart.update();
+    renderChart();
     updateFileName();
 }
 
